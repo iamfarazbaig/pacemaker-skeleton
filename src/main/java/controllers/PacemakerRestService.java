@@ -1,6 +1,6 @@
 package controllers;
 
-import io.javalin.Context;
+import io.javalin.http.Context;
 import models.Activity;
 import models.Location;
 import models.User;

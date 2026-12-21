@@ -5,58 +5,57 @@ import io.javalin.Javalin;
 public class RestMain {
 
 	public static void main(String[] args) throws Exception {
-		Javalin app = Javalin.create();
-		app.port(getAssignedPort());
-		app.start();
-		PacemakerRestService service = new PacemakerRestService();
-		configRoutes(app, service);
-	}
+        createApp().start(getAssignedPort());
+    }
 
-	static void configRoutes(Javalin app, PacemakerRestService service) {
+    static Javalin createApp() {
+        PacemakerRestService service = new PacemakerRestService();
+        return Javalin.create(config -> {
 
-		app.get("/users", ctx -> {
+		config.routes.get("/users", ctx -> {
 			service.listUsers(ctx);
 		});
 
-		app.post("/users", ctx -> {
+		config.routes.post("/users", ctx -> {
 			service.createUser(ctx);
 		});
 
-		app.get("/users/:id", ctx -> {
+		config.routes.get("/users/{id}", ctx -> {
 			service.listUser(ctx);
 		});
 
-		app.get("/users/:id/activities", ctx -> {
+		config.routes.get("/users/{id}/activities", ctx -> {
 			service.getActivities(ctx);
 		});
 
-		app.post("/users/:id/activities", ctx -> {
+		config.routes.post("/users/{id}/activities", ctx -> {
 			service.createActivity(ctx);
 		});
 
-		app.get("/users/:id/activities/:activityid", ctx -> {
+		config.routes.get("/users/{id}/activities/{activityid}", ctx -> {
 			service.getActivity(ctx);
 		});
 
-		app.get("/users/:id/activities/:activityid/locations", ctx -> {
+		config.routes.get("/users/{id}/activities/{activityid}/locations", ctx -> {
 			service.getActivityLocations(ctx);
 		});
 
-		app.post("/users/:id/activities/:activityid/locations", ctx -> {
+		config.routes.post("/users/{id}/activities/{activityid}/locations", ctx -> {
 			service.addLocation(ctx);
 		});
 
-		app.delete("/users", ctx -> {
+		config.routes.delete("/users", ctx -> {
 			service.deleteUsers(ctx);
 		});
 
-		app.delete("/users/:id", ctx -> {
+		config.routes.delete("/users/{id}", ctx -> {
 			service.deleteUser(ctx);
 		});
 
-		app.delete("/users/:id/activities", ctx -> {
+		config.routes.delete("/users/{id}/activities", ctx -> {
 			service.deleteActivities(ctx);
 		});
+        });
 	}
 
 	private static int getAssignedPort() {
